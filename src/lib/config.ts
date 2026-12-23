@@ -2,7 +2,7 @@
 export const COMPANY = 'Elemark Impex LLP';
 export const TAGLINE = 'Connecting Industries. Delivering Trust.';
 
-export const EMAIL = 'elemarkimpexllp@gmail.com';
+export const EMAIL = 'info@elemark.in';
 export const WHATSAPP_NUMBER = '917719078653'; // country code + number, digits only
 export const PHONE_DISPLAY = '+91 77190 78653';
 export const whatsappUrl = (text?: string) =>
