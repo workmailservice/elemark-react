@@ -107,6 +107,22 @@ drop policy if exists "admins delete enquiries" on public.enquiries;
 create policy "admins delete enquiries" on public.enquiries
   for delete to authenticated using (public.is_admin());
 
+-- ─── Table privileges ───────────────────────────────────────────────────────
+-- Newer Supabase projects don't grant API roles access to tables created in
+-- SQL automatically ("permission denied for table ..."). Grants open the door;
+-- the row-level security policies above still decide which rows each role can touch.
+grant usage on schema public to anon, authenticated;
+
+grant select on public.products to anon, authenticated;
+grant insert, update, delete on public.products to authenticated;
+
+grant insert on public.enquiries to anon, authenticated;
+grant select, update, delete on public.enquiries to authenticated;
+
+grant select on public.admins to authenticated;
+
+grant execute on function public.is_admin() to anon, authenticated;
+
 -- ─── Storage: product images ────────────────────────────────────────────────
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('product-images', 'product-images', true, 5242880,
