@@ -18,7 +18,7 @@ export default function Footer() {
           </Link>
           <p className="footer-tagline">{TAGLINE}</p>
           <p className="footer-about">
-            Global sourcing and industrial supply partner for construction chemicals and industrial minerals.
+            Global sourcing and industrial supply partner for industrial minerals, construction chemicals and welding solutions.
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export default function Footer() {
       <div className="footer-bottom">
         <div className="container footer-bottom-inner">
           <span>© {new Date().getFullYear()} Elemark Impex LLP. All rights reserved.</span>
-          <span>Construction Chemicals · Industrial Minerals</span>
+          <span>Industrial Minerals · Construction Chemicals · Welding Solutions</span>
         </div>
       </div>
     </footer>

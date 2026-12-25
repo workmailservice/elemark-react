@@ -79,7 +79,7 @@ export default function Layout() {
 /** Sets document title and meta description for a page. */
 export function usePageMeta(title: string, description?: string) {
   useEffect(() => {
-    document.title = title ? `${title} | Elemark Impex LLP` : 'Elemark Impex LLP — Construction Chemicals & Industrial Minerals';
+    document.title = title ? `${title} | Elemark Impex LLP` : 'Elemark Impex LLP — Industrial Minerals, Construction Chemicals & Welding Solutions';
     if (description) {
       document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     }

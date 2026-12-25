@@ -1,4 +1,4 @@
-export type Vertical = 'construction-chemicals' | 'industrial-minerals';
+export type Vertical = 'construction-chemicals' | 'industrial-minerals' | 'welding-solutions';
 
 export interface SpecRow {
   parameter: string;
@@ -61,17 +61,26 @@ export interface Enquiry {
   created_at?: string;
 }
 
-export const VERTICALS: Record<Vertical, { label: string; short: string; description: string }> = {
+export const VERTICALS: Record<Vertical, { label: string; short: string; description: string; items: string }> = {
   'construction-chemicals': {
     label: 'Construction Chemicals',
     short: 'Vertical 01',
     description:
-      'High-performance admixtures and raw materials for construction chemical manufacturers, RMC plants and infrastructure projects.',
+      'Supplying sodium gluconate and selected chemical raw materials to construction chemical manufacturers, concrete admixture producers and related industries.',
+    items: 'Sodium Gluconate · Admixtures · PCE',
   },
   'industrial-minerals': {
     label: 'Industrial Minerals',
     short: 'Vertical 02',
     description:
-      'Consistent-grade manganese oxides for ferro alloy producers, steel plants and manganese processing industries.',
+      'Supplying manganese oxide (MnO) and manganese dioxide (MnO₂) for ferroalloy, steel and other industrial applications.',
+    items: 'MnO · MnO₂',
+  },
+  'welding-solutions': {
+    label: 'Welding Solutions',
+    short: 'Vertical 03',
+    description:
+      'Offering industrial ARC welding machines and welding solutions designed to meet the requirements of workshops, fabricators and industrial users.',
+    items: 'ARC Welding Machines',
   },
 };

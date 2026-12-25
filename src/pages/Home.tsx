@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../components/Layout';
-import { CtaBand, IndustriesGrid, ProductCard, ProductGridSkeleton, SectionHeading } from '../components/Blocks';
+import { CtaBand, IndustriesGrid, ProductCard, ProductGridSkeleton, SectionHeading, VerticalCards } from '../components/Blocks';
 import CountUp from '../components/CountUp';
-import { ArrowRightIcon, GemIcon, GlobeIcon, HandshakeIcon, ShieldIcon, TruckIcon, FlaskIcon } from '../components/Icons';
+import { ArrowRightIcon, GlobeIcon, HandshakeIcon, ShieldIcon, TruckIcon } from '../components/Icons';
 import { useProducts } from '../lib/products';
 import { VERTICALS, type Vertical } from '../lib/types';
 
@@ -21,7 +21,7 @@ const STEPS = [
 ];
 
 export default function Home() {
-  usePageMeta('', 'Elemark Impex LLP — global sourcing and industrial supply of construction chemicals (admixtures, PCE, sodium gluconate) and industrial minerals (MnO, MnO₂).');
+  usePageMeta('', 'Elemark Impex LLP supplies industrial minerals (MnO, MnO₂), construction chemicals (sodium gluconate, admixtures, PCE) and ARC welding solutions to domestic and international markets.');
   const { products, loading } = useProducts();
 
   return (
@@ -46,16 +46,22 @@ export default function Home() {
               Connecting Industries.
               <span>Delivering Trust.</span>
             </h1>
-            <p className="hero-lead">
-              Elemark Impex LLP supplies high-quality construction chemicals and industrial minerals to manufacturers,
-              RMC plants, ferro alloy producers and the steel industry — with consistent quality and dependable supply.
-            </p>
+            <div className="hero-lead">
+              <p>
+                Elemark Impex LLP supplies industrial minerals, construction chemicals and welding solutions to businesses
+                across domestic and international markets.
+              </p>
+              <p>
+                With a focus on product quality, dependable sourcing and consistent supply, we work with manufacturers,
+                distributors and industrial buyers to meet their procurement requirements.
+              </p>
+            </div>
             <div className="hero-actions">
               <Link to="/products" className="btn btn-gold">Explore Products <ArrowRightIcon size={18} /></Link>
-              <Link to="/contact#enquiry" className="btn btn-ghost-light">Request a Quote</Link>
+              <Link to="/contact#enquiry" className="btn btn-ghost-light">Send an Inquiry</Link>
             </div>
             <ul className="hero-stats">
-              <li><strong><CountUp to={2} /></strong><span>Business Verticals</span></li>
+              <li><strong><CountUp to={3} /></strong><span>Business Verticals</span></li>
               <li><strong><CountUp to={5} /></strong><span>Core Products</span></li>
               <li><strong><CountUp to={6} suffix="+" /></strong><span>Industries Served</span></li>
             </ul>
@@ -67,9 +73,7 @@ export default function Home() {
                 <Link key={v} to={`/products#${v}`} className="hero-vertical">
                   <span className="hero-vertical-num">{VERTICALS[v].short}</span>
                   <span className="hero-vertical-name">{VERTICALS[v].label}</span>
-                  <span className="hero-vertical-items">
-                    {v === 'construction-chemicals' ? 'Admixtures · PCE · Sodium Gluconate' : 'MnO · MnO₂'}
-                  </span>
+                  <span className="hero-vertical-items">{VERTICALS[v].items}</span>
                   <ArrowRightIcon size={18} className="hero-vertical-arrow" />
                 </Link>
               ))}
@@ -83,37 +87,10 @@ export default function Home() {
         <div className="container">
           <SectionHeading
             eyebrow="What We Supply"
-            title="Two Focused Business Verticals"
-            intro="Specialised sourcing for the industries that build and power the nation — from concrete to steel."
+            title="Three Focused Business Verticals"
+            intro="Industrial minerals, construction chemicals and welding solutions — sourced and supplied with consistent quality."
           />
-          <div className="verticals-grid">
-            <article className="vertical-card">
-              <span className="vertical-icon"><FlaskIcon size={30} strokeWidth={1.5} /></span>
-              <span className="vertical-num">{VERTICALS['construction-chemicals'].short}</span>
-              <h3>Construction Chemicals</h3>
-              <p>{VERTICALS['construction-chemicals'].description}</p>
-              <ul className="check-list">
-                <li>Concrete Admixtures</li>
-                <li>Polycarboxylate Ether (PCE)</li>
-                <li>Sodium Gluconate</li>
-                <li>Other construction chemical raw materials</li>
-              </ul>
-              <Link to="/products#construction-chemicals" className="text-link">View Construction Chemicals <ArrowRightIcon size={16} /></Link>
-            </article>
-            <article className="vertical-card is-gold">
-              <span className="vertical-icon"><GemIcon size={30} strokeWidth={1.5} /></span>
-              <span className="vertical-num">{VERTICALS['industrial-minerals'].short}</span>
-              <h3>Industrial Minerals</h3>
-              <p>{VERTICALS['industrial-minerals'].description}</p>
-              <ul className="check-list">
-                <li>Manganese Oxide (MnO)</li>
-                <li>Manganese Dioxide (MnO₂)</li>
-                <li>Custom grades &amp; particle sizes</li>
-                <li>Bulk &amp; contract supply</li>
-              </ul>
-              <Link to="/products#industrial-minerals" className="text-link">View Industrial Minerals <ArrowRightIcon size={16} /></Link>
-            </article>
-          </div>
+          <VerticalCards />
         </div>
       </section>
 
@@ -137,8 +114,8 @@ export default function Home() {
             <SectionHeading
               align="left"
               eyebrow="Why Elemark Impex"
-              title="A Sourcing Partner Built on Trust"
-              intro="We bridge the gap between reliable producers and industrial buyers — so you get the right material, at the right specification, on time."
+              title="Your Trusted Partner in Industrial Supply"
+              intro="We bring together quality industrial minerals, construction chemicals and welding solutions to serve businesses across global markets — backed by reliable supply, product knowledge and lasting business relationships."
             />
             <Link to="/about" className="btn btn-navy">About Our Company <ArrowRightIcon size={18} /></Link>
           </div>

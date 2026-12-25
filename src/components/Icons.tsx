@@ -127,3 +127,6 @@ export const FactoryIcon = (p: IconProps) => (
 export const GemIcon = (p: IconProps) => (
   <Svg {...p}><path d="M6 3h12l4 6-10 12L2 9l4-6Z" /><path d="M2 9h20M12 21 8 9l4-6 4 6-4 12" /></Svg>
 );
+export const BoltIcon = (p: IconProps) => (
+  <Svg {...p}><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" /></Svg>
+);
