@@ -46,7 +46,7 @@ export default function Header() {
         <div className="container topbar-inner">
           <span className="topbar-left">Global Sourcing &amp; Industrial Supply</span>
           <span className="topbar-right">
-            <span className="topbar-verticals">Construction Chemicals <i>|</i> Industrial Minerals</span>
+            <span className="topbar-verticals">Industrial Minerals <i>|</i> Construction Chemicals <i>|</i> Welding Solutions</span>
             <a href={`tel:+${WHATSAPP_NUMBER}`} className="topbar-phone">
               <PhoneIcon size={13} /> {PHONE_DISPLAY}
             </a>

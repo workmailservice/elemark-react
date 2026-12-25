@@ -5,7 +5,7 @@ import { ClockIcon, MailIcon, PhoneIcon, PinIcon, WhatsAppIcon } from '../compon
 import { ADDRESS_LINES, BUSINESS_HOURS, EMAIL, MAP_EMBED_URL, PHONE_DISPLAY, WHATSAPP_NUMBER, whatsappUrl } from '../lib/config';
 
 export default function Contact() {
-  usePageMeta('Contact Us', 'Contact Elemark Impex LLP for construction chemicals and industrial minerals — email, WhatsApp, office address and enquiry form.');
+  usePageMeta('Contact Us', 'Contact Elemark Impex LLP for industrial minerals, construction chemicals and welding solutions — email, WhatsApp, office address and enquiry form.');
 
   return (
     <>

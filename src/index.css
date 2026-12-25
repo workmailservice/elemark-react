@@ -150,7 +150,8 @@ strong { color: var(--ink); font-weight: 600; }
 .hero-inner { position: relative; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(40px, 6vw, 80px); align-items: center; padding: clamp(70px, 10vw, 120px) 0 clamp(80px, 11vw, 130px); }
 .hero h1 { color: #fff; font-size: clamp(38px, 5.4vw, 68px); line-height: 1.08; margin: 22px 0 24px; letter-spacing: 0.03em; }
 .hero h1 span { display: block; background: var(--gold-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-lead { max-width: 580px; font-size: 17px; line-height: 1.85; color: rgba(255, 255, 255, 0.76); }
+.hero-lead { max-width: 600px; font-size: 17px; line-height: 1.85; color: rgba(255, 255, 255, 0.76); }
+.hero-lead p + p { margin-top: 14px; font-size: 15.5px; color: rgba(255, 255, 255, 0.64); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
 .hero-stats { display: flex; gap: clamp(24px, 4vw, 52px); list-style: none; padding: 34px 0 0; margin: 44px 0 0; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 .hero-stats strong { display: block; font-family: var(--serif); font-size: 38px; line-height: 1; color: var(--gold-light); font-weight: 700; }
@@ -176,7 +177,7 @@ strong { color: var(--ink); font-weight: 600; }
 .breadcrumbs a:hover { color: var(--gold-light); }
 .breadcrumbs i { font-style: normal; margin: 0 8px; color: var(--gold); }
 .breadcrumbs [aria-current] { color: rgba(255, 255, 255, 0.85); }
-.banner-verticals { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 44px; max-width: 920px; }
+.banner-verticals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
 .banner-vertical { display: block; padding: 22px 24px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); transition: border-color 0.2s, background 0.2s; }
 .banner-vertical:hover { border-color: rgba(227, 193, 100, 0.55); background: rgba(255, 255, 255, 0.07); }
 .banner-vertical span { font-size: 10.5px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold-light); }
@@ -184,7 +185,9 @@ strong { color: var(--ink); font-weight: 600; }
 .banner-vertical p { font-size: 14px; line-height: 1.65; color: rgba(255, 255, 255, 0.66); }
 
 /* ─── Verticals ────────────────────────────────────────────────────────────── */
-.verticals-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.verticals-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.vertical-card { display: flex; flex-direction: column; }
+.vertical-card .text-link { margin-top: auto !important; padding-top: 26px; }
 .vertical-card { position: relative; overflow: hidden; padding: clamp(30px, 4vw, 44px); border-radius: var(--radius); background: #fff; border: 1px solid var(--line); box-shadow: var(--shadow-sm); transition: transform 0.25s, box-shadow 0.25s; }
 .vertical-card::before { content: ''; position: absolute; left: 0; top: 0; right: 0; height: 4px; background: var(--navy); }
 .vertical-card.is-gold::before { background: var(--gold-gradient); }
@@ -219,6 +222,10 @@ strong { color: var(--ink); font-weight: 600; }
 .product-card.is-skeleton .product-card-body span:first-child { width: 60%; height: 20px; }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .empty-note { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+.vertical-empty { display: flex; align-items: center; justify-content: space-between; gap: 30px; max-width: 900px; margin: 0 auto; padding: clamp(26px, 4vw, 40px); border-radius: var(--radius); background: #fff; border: 1px dashed rgba(201, 160, 67, 0.6); box-shadow: var(--shadow-sm); }
+.vertical-empty h3 { font-size: 21px; margin-bottom: 8px; }
+.vertical-empty p { color: var(--muted); font-size: 15px; }
+.vertical-empty .btn { flex-shrink: 0; }
 
 /* ─── Product visual (image / illustration) ───────────────────────────────── */
 .product-visual { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--soft); }
@@ -415,6 +422,9 @@ a.contact-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); b
   .contact-cards { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 980px) {
+  .verticals-grid, .banner-verticals { grid-template-columns: 1fr; }
+  .verticals-grid { max-width: 640px; margin: 0 auto; }
+  .vertical-empty { flex-direction: column; align-items: flex-start; }
   :root { --header-h: 74px; }
   .menu-toggle { display: flex; }
   /* backdrop-filter would make the header the containing block of the fixed menu panel. */

@@ -21,6 +21,8 @@ const SELECTOR = [
   '.mv-card',
   '.strength-list li',
   '.contact-card',
+  '.vertical-empty',
+  '.banner-vertical',
   '.form-card',
   '.enquiry-aside .check-list',
   '.hours',

@@ -1,4 +1,4 @@
-import type { Product } from '../lib/types';
+import { VERTICALS, type Product } from '../lib/types';
 
 interface Props {
   product: Pick<Product, 'name' | 'short_code' | 'vertical' | 'image_url'>;
@@ -48,7 +48,7 @@ export default function ProductVisual({ product, size = 'card' }: Props) {
       </svg>
       <div className="pv-content">
         <span className={`pv-code${long ? ' is-long' : ''}`}>{code}</span>
-        <span className="pv-label">{isMineral ? 'Industrial Minerals' : 'Construction Chemicals'}</span>
+        <span className="pv-label">{VERTICALS[product.vertical]?.label ?? ''}</span>
       </div>
     </div>
   );

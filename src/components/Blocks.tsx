@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import type { Product } from '../lib/types';
+import { VERTICALS, type Product, type Vertical } from '../lib/types';
 import ProductVisual from './ProductVisual';
-import { ArrowRightIcon, MailIcon } from './Icons';
+import { ArrowRightIcon, BoltIcon, FlaskIcon, GemIcon, MailIcon } from './Icons';
 import { INDUSTRIES } from '../data/industries';
 
 export function SectionHeading({
@@ -119,6 +119,52 @@ export function IndustriesGrid() {
           <p>{ind.description}</p>
         </div>
       ))}
+    </div>
+  );
+}
+
+const VERTICAL_EXTRAS: Record<Vertical, { icon: ReactNode; tone: string; list: string[]; serving: string }> = {
+  'construction-chemicals': {
+    icon: <FlaskIcon size={30} strokeWidth={1.5} />,
+    tone: '',
+    list: ['Sodium Gluconate', 'Selected chemical raw materials', 'Concrete Admixtures', 'Polycarboxylate Ether (PCE)'],
+    serving: 'Construction chemical manufacturers, concrete admixture producers, RMC companies and related industries.',
+  },
+  'industrial-minerals': {
+    icon: <GemIcon size={30} strokeWidth={1.5} />,
+    tone: ' is-gold',
+    list: ['Manganese Oxide (MnO)', 'Manganese Dioxide (MnO₂)', 'Custom grades & particle sizes', 'Bulk & contract supply'],
+    serving: 'Ferroalloy manufacturers, the steel industry and other industrial applications.',
+  },
+  'welding-solutions': {
+    icon: <BoltIcon size={30} strokeWidth={1.5} />,
+    tone: '',
+    list: ['Industrial ARC welding machines', 'Solutions for workshops & fabricators', 'Equipment for industrial users'],
+    serving: 'Workshops, fabricators and industrial users.',
+  },
+};
+
+/** The three business verticals as cards. `detail="list"` shows key items, `"serving"` shows who each serves. */
+export function VerticalCards({ detail = 'list' }: { detail?: 'list' | 'serving' }) {
+  return (
+    <div className="verticals-grid">
+      {(Object.keys(VERTICALS) as Vertical[]).map((v) => {
+        const x = VERTICAL_EXTRAS[v];
+        return (
+          <article key={v} className={`vertical-card${x.tone}`}>
+            <span className="vertical-icon">{x.icon}</span>
+            <span className="vertical-num">{VERTICALS[v].short}</span>
+            <h3>{VERTICALS[v].label}</h3>
+            <p>{VERTICALS[v].description}</p>
+            {detail === 'list' ? (
+              <ul className="check-list">{x.list.map((i) => <li key={i}>{i}</li>)}</ul>
+            ) : (
+              <p className="vertical-meta"><strong>Serving:</strong> {x.serving}</p>
+            )}
+            <Link to={`/products#${v}`} className="text-link">View {VERTICALS[v].label} <ArrowRightIcon size={16} /></Link>
+          </article>
+        );
+      })}
     </div>
   );
 }

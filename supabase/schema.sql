@@ -32,7 +32,7 @@ create table if not exists public.products (
   slug text not null unique,
   name text not null,
   short_code text not null default '',
-  vertical text not null check (vertical in ('construction-chemicals', 'industrial-minerals')),
+  vertical text not null check (vertical in ('construction-chemicals', 'industrial-minerals', 'welding-solutions')),
   tagline text not null default '',
   short_description text not null default '',
   overview text not null default '',
